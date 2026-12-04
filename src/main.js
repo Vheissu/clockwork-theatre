@@ -267,7 +267,7 @@ function restoreLastPlayable() {
   theatre.setLighting('work');
   theatre.setCameraMode('work');
   ui.renderInventory(state.inventory, state.layout);
-  ui.setReplay('Replay attempt');
+  ui.setReplay('Replay show');
 }
 
 async function replay() {

@@ -130,12 +130,15 @@ export function createUI(handlers) {
         const what = document.createElement('span');
         what.className = 'what';
         what.textContent = a.result ? a.result.summary : a.problems;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = 'replay';
-        btn.setAttribute('aria-label', `Replay attempt ${i + 1}`);
-        btn.addEventListener('click', () => handlers.onReplayAttempt(i));
-        li.append(verdict, what, btn);
+        li.append(verdict, what);
+        if (a.machine) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'replay';
+          btn.setAttribute('aria-label', `Replay attempt ${i + 1}`);
+          btn.addEventListener('click', () => handlers.onReplayAttempt(i));
+          li.append(btn);
+        }
         el.attemptList.append(li);
       });
     },

@@ -33,6 +33,8 @@ ${slots}
 
 ## Rules
 - Parts must stay inside x ${RULES.xMin} to ${RULES.xMax} and must not overlap each other (keep ${RULES.clear} between them) or the bell.
+- The bell is solid: a ramp, stop or lever that crosses x ${(STAGE.bell.x - STAGE.bell.r).toFixed(2)} to ${(STAGE.bell.x + STAGE.bell.r).toFixed(2)} has to stay above y ${(STAGE.bell.y + STAGE.bell.r + 0.15).toFixed(2)} or below y ${(STAGE.bell.y - STAGE.bell.r - 0.15).toFixed(2)}.
+- Keep every part out of the catch well: nothing may sit between x ${STAGE.well.x0 - 0.15} and ${STAGE.well.x1 + 0.15} below y 0.3, and nothing at all may cross the linkage's long arm at x ${STAGE.crank.x}.
 - At most one striker per slot, and at most one linkage.
 - The marble starts at rest on a ramp or a lever: marble.on is that part's id.
 - The marble only moves by rolling down a slope or falling, so the first part it meets must be below the end of the one before it.

@@ -8,6 +8,10 @@ it under work light, and puts on the show once the mechanism works.
 Everything is generated in the browser: the stage, the parts, the textures and
 the sound. There are no image or audio files.
 
+![The theatre between shows](docs/opening.png)
+
+![The show](docs/show.png)
+
 ## Run it
 
 ```bash
@@ -59,9 +63,14 @@ through both bell strikes to the rising moon.
 npm test                  # the simulation, the sample and its determinism
 node tests/e2e.mjs        # the sample in a real browser, desktop and mobile
 node tests/e2e-live.mjs   # a live cue, taking a part out, and no API key
+node tests/e2e-fail.mjs   # a cue the drawer cannot satisfy, to the last attempt
 ```
 
 The browser tests need `npm run build` first and a Chrome install.
+
+`node tests/live-loop.mjs "cue"` rehearses a cue against a running server
+without a browser, and `node tests/watch-live.mjs "cue"` prints the strip while
+a cue is built.
 
 ## Layout of the code
 

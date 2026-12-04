@@ -70,12 +70,13 @@ function outputText(data) {
     if (item.type !== 'message') continue;
     for (const part of item.content || []) {
       if (part.type === 'output_text' && typeof part.text === 'string') return part.text;
+      if (part.type === 'refusal') return null;
     }
   }
   return null;
 }
 
-async function askModel(body) {
+async function askModel(body, { tries = 2 } = {}) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
     const err = new Error('No OPENAI_API_KEY is set on the server, so live cues cannot be built.');
@@ -91,26 +92,40 @@ async function askModel(body) {
     text: {
       format: { type: 'json_schema', name: 'stage_layout', schema: LAYOUT_SCHEMA, strict: true },
     },
-    max_output_tokens: 2400,
+    max_output_tokens: 8000,
   };
   if (EFFORT && EFFORT !== 'none') payload.reasoning = { effort: EFFORT };
 
   const started = Date.now();
-  const res = await fetch('https://api.openai.com/v1/responses', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(data?.error?.message || `The model request failed with status ${res.status}.`);
-    err.status = res.status === 429 ? 429 : 502;
-    throw err;
+  let text = null;
+  let data = null;
+  for (let attempt = 1; attempt <= tries && !text; attempt++) {
+    const res = await fetch('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data?.error?.message || `The model request failed with status ${res.status}.`);
+      err.status = res.status === 429 ? 429 : 502;
+      throw err;
+    }
+    text = outputText(data);
+    if (!text) {
+      console.warn(
+        'No layout in the model response:',
+        JSON.stringify({ status: data.status, incomplete: data.incomplete_details, output: (data.output || []).map((o) => o.type) }),
+      );
+    }
   }
-  const text = outputText(data);
   if (!text) {
-    const err = new Error('The model did not return a layout.');
+    const err = new Error(
+      data?.status === 'incomplete'
+        ? 'The model ran out of room before it finished the layout.'
+        : 'The model did not return a layout for that cue.',
+    );
     err.status = 502;
     throw err;
   }
