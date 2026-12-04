@@ -133,6 +133,26 @@ body {
   margin: 0;
   font-size: 0.95rem;
   color: var(--chalk);
+  flex: 1;
+}
+
+.strip-marks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  flex: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.strip-marks li[data-met='true'] {
+  color: var(--glass);
+}
+
+.strip-marks li[data-met='false'] {
+  color: #d98a6a;
 }
 
 .panel {

@@ -151,12 +151,12 @@ async function perform(layout, { label = 'rehearsal' } = {}) {
   record({ layout, machine, result, label });
   theatre.flashParts(changedParts(previous ? previous.layout : null, layout));
   if (!result.passed) {
-    ui.setStrip('fail', 'Needs work', result.summary);
+    ui.setStrip('fail', 'Needs work', result.summary, result.conditions);
     ui.setReplay('Replay attempt');
     return result;
   }
   state.lastPlayable = { layout, machine };
-  ui.setStrip('pass', 'Passed', result.summary);
+  ui.setStrip('pass', 'Passed', result.summary, result.conditions);
   await sleep(900);
   await show();
   return result;
@@ -167,7 +167,7 @@ async function show() {
   ui.setReplay(null);
   const world = await runOnStage(state.machine, 'show');
   const result = measure(world, state.goals, state.machine);
-  ui.setStrip('show', 'Show', result.summary);
+  ui.setStrip('show', 'Show', result.summary, result.conditions);
   ui.setReplay('Replay show');
   return result;
 }
@@ -301,7 +301,7 @@ async function replayAttempt(i) {
   ui.setStrip('work', 'Rehearsal', `Replaying attempt ${i + 1}.`);
   const world = await runOnStage(entry.machine, 'rehearsal');
   const result = measure(world, state.goals, entry.machine);
-  ui.setStrip(result.passed ? 'pass' : 'fail', result.passed ? 'Passed' : 'Needs work', result.summary);
+  ui.setStrip(result.passed ? 'pass' : 'fail', result.passed ? 'Passed' : 'Needs work', result.summary, result.conditions);
   ui.setReplay('Replay attempt');
   if (result.passed) {
     state.lastPlayable = { layout: entry.layout, machine: entry.machine };

@@ -11,6 +11,7 @@ export function createUI(handlers) {
     strip: $('strip'),
     stripState: $('strip-state'),
     stripText: $('strip-text'),
+    stripMarks: $('strip-marks'),
     runSample: $('run-sample'),
     writeCue: $('write-cue'),
     replay: $('replay'),
@@ -42,10 +43,18 @@ export function createUI(handlers) {
       el.cueLine.textContent = text ? `“${text}”` : '';
     },
 
-    setStrip(state, stateLabel, text) {
+    setStrip(state, stateLabel, text, conditions = []) {
       el.strip.dataset.state = state;
       el.stripState.textContent = stateLabel;
       el.stripText.textContent = text;
+      el.stripMarks.replaceChildren();
+      for (const c of conditions) {
+        const li = document.createElement('li');
+        li.dataset.met = String(Boolean(c.met));
+        li.textContent = `${c.met ? '✓' : '✗'} ${c.label}`;
+        li.title = c.detail || '';
+        el.stripMarks.append(li);
+      }
     },
 
     setBusy(busy) {

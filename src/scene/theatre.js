@@ -197,6 +197,24 @@ export class Theatre {
     if (this.hoverId === id) this.hoverId = null;
   }
 
+  // Where a part sits on screen, for tooltips and for tests.
+  partScreenPosition(id) {
+    const p = this.parts.get(id);
+    if (!p) return null;
+    const box = new THREE.Box3().setFromObject(p.group);
+    const c = box.getCenter(new THREE.Vector3());
+    c.project(this.camera);
+    const rect = this.canvas.getBoundingClientRect();
+    return { x: rect.left + (c.x * 0.5 + 0.5) * rect.width, y: rect.top + (-c.y * 0.5 + 0.5) * rect.height };
+  }
+
+  // Where a point on the mechanical plane lands on screen.
+  screenPoint(x, y, z = 0) {
+    const v = new THREE.Vector3(x, y, z).project(this.camera);
+    const rect = this.canvas.getBoundingClientRect();
+    return { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
+  }
+
   // Briefly light up the parts that changed between two attempts.
   flashParts(ids) {
     const now = this.time;
