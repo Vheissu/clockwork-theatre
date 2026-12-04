@@ -1,0 +1,22 @@
+{
+  "name": "clockwork-theatre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A miniature hand-built theatre that builds a marble machine from a written cue.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
