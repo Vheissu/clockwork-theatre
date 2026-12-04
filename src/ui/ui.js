@@ -98,7 +98,7 @@ export function createUI(handlers) {
         count.textContent = String(left);
         const name = document.createElement('span');
         name.className = `name${left === 0 && used.length === 0 ? ' gone' : ''}`;
-        name.textContent = label + (used.length ? ` — ${used.length} on stage` : '');
+        name.textContent = label + (used.length ? `, ${used.length} on stage` : '');
         if (used.length) name.classList.add('inuse');
         li.append(count, name);
         if (used.length) {

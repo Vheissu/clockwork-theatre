@@ -345,7 +345,7 @@ canvas.addEventListener('pointermove', (e) => {
   theatre.setHover(id);
   if (id) {
     const part = state.layout.parts.find((p) => p.id === id);
-    ui.setTooltip(part ? `${PART_LABELS[part.type]} — click to take it out of the drawer` : null, e.clientX, e.clientY);
+    ui.setTooltip(part ? `${PART_LABELS[part.type]}. Click to take it out of the drawer` : null, e.clientX, e.clientY);
   } else ui.setTooltip(null);
 });
 canvas.addEventListener('pointerleave', () => {
@@ -380,4 +380,14 @@ getStatus()
   });
 
 // A small window for tests and for poking at the theatre from the console.
-window.theatre = { state, theatre, sound, runSample, writeCue, replay, removePart };
+function stageLayout(layout) {
+  const check = validateLayout(layout, state.inventory);
+  if (!check.ok) return check.errors;
+  state.layout = layout;
+  state.machine = compileLayout(layout);
+  stage(state.machine, { animate: false });
+  ui.renderInventory(state.inventory, layout);
+  return [];
+}
+
+window.theatre = { state, theatre, sound, runSample, writeCue, replay, removePart, stageLayout };

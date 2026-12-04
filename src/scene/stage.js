@@ -228,6 +228,12 @@ export function buildStage() {
     group.add(wing);
     // gold line down the inside of each wing
     group.add(box(0.05, 5.1, 0.03, mat.gold, side * 8.06, 2.7, 1.44, 0));
+    // visible brass hinges where the wing folds back
+    for (const y of [1.15, 4.05]) {
+      group.add(box(0.34, 0.2, 0.03, mat.brass, side * 8.3, y, 1.45, 0.01));
+      const knuckle = cylinder(0.035, 0.24, mat.brass, side * 8.14, y, 1.46, 10);
+      group.add(knuckle);
+    }
   }
   const arch = planar(archShape(), 3.9, mat.oxblood, { bevel: 0.03 });
   arch.position.z = -2.5;
