@@ -358,7 +358,6 @@ export class Theatre {
     L.moonGlow.intensity = THREE.MathUtils.lerp(0, 2.4, k);
     this.stage.dynamic.lampLight.intensity = THREE.MathUtils.lerp(0, 9, k);
     this.scene.environmentIntensity = THREE.MathUtils.lerp(0.28, 0.1, k);
-    this.stage.dynamic.bulb.material.color.setScalar(1).lerp(new THREE.Color('#ffd58a'), 1);
   }
 
   _sea(dt) {

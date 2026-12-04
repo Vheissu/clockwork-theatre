@@ -26,9 +26,6 @@ export const STAGE = {
     y: 1.7,
     r: 0.62,
     pivotY: 3.7,
-    // The bell hangs against a stay on its left, so it can only swing away.
-    stayLeft: 0.03,
-    stayRight: 0.4,
   },
   moon: {
     x: 0.2,

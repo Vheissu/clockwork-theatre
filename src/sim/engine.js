@@ -273,6 +273,7 @@ function collide(w) {
           : circleVsCirc(m.x, m.y, m.r, ws.x, ws.y, ws.r);
       if (!c) continue;
       m.contact = true;
+      rollingOn = true;
       noteTouch(w, b.partId);
       const approach = resolveContact(m, b, c, ws.shape.e ?? MARBLE_E, ws.shape.mu ?? MARBLE_MU);
       if (approach > 0.9) w.events.push({ t: w.t, type: 'knock', speed: approach, partId: b.partId });

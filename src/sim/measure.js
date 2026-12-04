@@ -13,8 +13,6 @@ const NUMBER_WORDS = {
   six: 6,
 };
 
-const ORDINAL_WORDS = { first: 1, second: 2, third: 3, fourth: 4 };
-
 export function parseCue(cue) {
   const text = String(cue || '').toLowerCase();
   const goals = { strikes: 0, moon: false, marbles: 1, order: 'bell-then-moon' };

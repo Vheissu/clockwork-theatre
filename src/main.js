@@ -92,12 +92,6 @@ function stage(machine, { animate = true } = {}) {
   theatre.setWorld(createWorld(machine));
 }
 
-function setInventory(inventory) {
-  state.inventory = inventory;
-  theatre.setInventory(inventory);
-  ui.renderInventory(inventory, state.layout);
-}
-
 function runOnStage(machine, mode) {
   return new Promise((resolve) => {
     stage(machine, { animate: true });
