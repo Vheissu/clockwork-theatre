@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clockwork Theatre</title>
+    <meta name="description" content="A miniature hand-built theatre that builds a marble machine from a written cue." />
+    <link rel="stylesheet" href="/src/ui/ui.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <h1>Clockwork Theatre</h1>
+        <p class="cue" id="cue-line"></p>
+      </header>
+
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="stage" aria-label="The miniature theatre"></canvas>
+        <p class="tooltip" id="tooltip" hidden></p>
+      </div>
+
+      <div class="strip" id="strip" role="status" aria-live="polite">
+        <span class="strip-state" id="strip-state">Ready</span>
+        <p class="strip-text" id="strip-text"></p>
+      </div>
+
+      <div class="panel">
+        <div class="actions">
+          <button id="run-sample" class="ticket primary" type="button">Run sample</button>
+          <button id="write-cue" class="ticket" type="button">Write a cue</button>
+          <button id="replay" class="ticket" type="button" hidden>Replay</button>
+          <button id="mute" class="quiet" type="button" aria-pressed="false">Sound on</button>
+        </div>
+
+        <form id="cue-form" hidden>
+          <label for="cue-input">Cue</label>
+          <input
+            id="cue-input"
+            name="cue"
+            type="text"
+            maxlength="200"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Ring the bell twice, then raise the paper moon. Use one marble."
+          />
+          <button class="ticket primary" type="submit">Rehearse</button>
+          <button class="quiet" type="button" id="cue-cancel">Cancel</button>
+        </form>
+
+        <section class="drawer" id="drawer" aria-labelledby="drawer-title">
+          <h2 id="drawer-title">Drawer</h2>
+          <ul id="inventory"></ul>
+          <p class="hint" id="drawer-hint"></p>
+        </section>
+
+        <section class="attempts" id="attempts" aria-labelledby="attempts-title" hidden>
+          <h2 id="attempts-title">Attempts</h2>
+          <ol id="attempt-list"></ol>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -6,7 +6,7 @@ export const SAMPLE_LAYOUT = {
   notes:
     'A long ramp drops the marble onto the see-saw above the bell, whose mallet rings it from the top. The marble rolls off that arm onto the see-saw below the bell, whose mallet rings it from underneath, then on into the catch cup, which pulls the moon up.',
   parts: [
-    { id: 'ramp-a', type: 'ramp', x: -5.0, y: 4.4, run: 6.4, drop: 0.9, dir: 'right' },
+    { id: 'ramp-a', type: 'ramp', x: -5.0, y: 4.25, run: 6.4, drop: 0.95, dir: 'right' },
     { id: 'striker-above', type: 'striker', slot: 'above' },
     { id: 'striker-below', type: 'striker', slot: 'below' },
     { id: 'linkage', type: 'linkage' },

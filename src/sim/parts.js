@@ -20,7 +20,7 @@ export const DEFAULT_INVENTORY = { ramp: 2, stop: 2, lever: 2, striker: 2, linka
 export const RULES = {
   xMin: -7.7,
   xMax: 7.7,
-  ramp: { runMin: 1.4, runMax: 6.5, dropMin: 0.35, dropMax: 3.4, yMin: 0.7, yMax: 4.6 },
+  ramp: { runMin: 1.4, runMax: 6.5, dropMin: 0.35, dropMax: 3.4, yMin: 0.7, yMax: 4.3 },
   stop: { heightMin: 0.4, heightMax: 1.6, baseMin: 0, baseMax: 2.2 },
   lever: { lengthMin: 1.6, lengthMax: 3.2, yMin: 0.5, yMax: 4.2, tiltMax: 0.45 },
   clear: 0.18,
@@ -407,7 +407,7 @@ export function validateLayout(layout, inventory = DEFAULT_INVENTORY) {
           [s.bx, s.by],
         ]) {
           if (x < RULES.xMin || x > RULES.xMax) errors.push(`"${p.id}" reaches x=${x.toFixed(2)}, outside the stage opening.`);
-          if (y > STAGE.ceilY - 0.3) errors.push(`"${p.id}" is too close to the valance.`);
+          if (y > STAGE.valanceY - 0.05) errors.push(`"${p.id}" would hide behind the valance; keep it below y=${STAGE.valanceY}.`);
         }
         if (p.type !== 'striker') {
           const d = segPointDist(s.ax, s.ay, s.bx, s.by, bell.x, bell.y);

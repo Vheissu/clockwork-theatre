@@ -17,22 +17,23 @@ export const STAGE = {
   xMin: -8,
   xMax: 8,
   floorY: 0,
-  ceilY: 6,
+  ceilY: 6.4,
+  valanceY: 5.0, // nothing on the stage may rise behind the paper valance
   // The catch well in the floor at stage right. The pulley linkage hangs in it.
   well: { x0: 5.55, x1: 7.15, depth: 1.15 },
   bell: {
     x: 2.6,
     y: 1.7,
     r: 0.62,
-    pivotY: 3.25,
+    pivotY: 3.7,
     // The bell hangs against a stay on its left, so it can only swing away.
     stayLeft: 0.03,
     stayRight: 0.4,
   },
   moon: {
-    x: 0.55,
+    x: 0.2,
     restY: 2.5,
-    topPulley: { x: 0.55, y: 4.85 },
+    topPulley: { x: 0.2, y: 4.85 },
     raisedRise: 1.2,
     maxRise: 1.6,
   },
